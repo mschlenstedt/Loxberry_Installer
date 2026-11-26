@@ -1049,6 +1049,17 @@ timedatectl
 # Restart Systemd Login Service
 TITLE "Correct Systemd Login Service..."
 
+# Keep the files of user loxberry in /dev/shm when its last login session
+# ends. With RemoveIPC=yes (systemd default) logind deletes them - e.g. during
+# boot, when the short su session for createconfig.pl ends before the daemons
+# have started (#1608).
+mkdir -p /etc/systemd/logind.conf.d
+cat > /etc/systemd/logind.conf.d/50-loxberry.conf <<'LOGINDEOF'
+# Installed by LoxBerry - keep /dev/shm files of user loxberry (#1608)
+[Login]
+RemoveIPC=no
+LOGINDEOF
+
 /bin/systemctl unmask systemd-logind.service
 /bin/systemctl start systemd-logind.service
 
