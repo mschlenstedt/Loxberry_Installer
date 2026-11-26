@@ -801,11 +801,10 @@ fi
 if [ -L /etc/watchdog.conf ]; then
     rm /etc/watchdog.conf
 fi
+# Start the watchdog daemon without -v: Logging is off by default, the
+# Logging setting in the web interface switches -v (Loxberry#1596)
 if ! cat /etc/default/watchdog | grep -q -e "watchdog_options"; then
-	echo 'watchdog_options="-v"' >> /etc/default/watchdog
-fi
-if ! cat /etc/default/watchdog | grep -q -e "watchdog_options.*-v"; then
-	/bin/sed -i 's#watchdog_options="\(.*\)"#watchdog_options="\1 -v"#' /etc/default/watchdog
+	echo 'watchdog_options=""' >> /etc/default/watchdog
 fi
 sed -i -e "s#/opt/loxberry/#$LBHOME/#g" $LBHOME/system/watchdog/rsyslog.conf
 ln -f -s $LBHOME/system/watchdog/watchdog.conf /etc/watchdog.conf
