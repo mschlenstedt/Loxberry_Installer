@@ -198,9 +198,9 @@ fi
 if [ ! -z $BRANCH ]; then
 	LBVERSION="Branch $BRANCH (latest)"
 else
-	RELEASEJSON=`/usr/bin/curl -s \
+	RELEASEJSON=`/usr/bin/curl -sL \
 		-H "Accept: application/vnd.github+json" \
-		https://api.github.com/repos/mschlenstedt/Loxberry/releases/$TARGETRELEASE`
+		https://api.github.com/repos/LoxBerry-Project/Loxberry/releases/$TARGETRELEASE`
 
 	LBVERSION=$(/usr/bin/echo $RELEASEJSON | /usr/bin/jq -r ".tag_name")
 	LBNAME=$(/usr/bin/echo $RELEASEJSON | /usr/bin/jq -r ".name")
@@ -233,7 +233,7 @@ mkdir -p $LBHOME
 cd $LBHOME
 
 if [ ! -z $BRANCH ]; then
-	/usr/bin/git clone https://github.com/mschlenstedt/Loxberry.git -b $BRANCH
+	/usr/bin/git clone https://github.com/LoxBerry-Project/Loxberry.git -b $BRANCH
 	if [ ! -d $LBHOME/Loxberry ]; then
 		FAIL "Could not download LoxBerry sources.\n"
 		exit 1
@@ -266,7 +266,7 @@ fi
 
 # Get latest packagesXX.txt - if not in Repo
 if [ ! -e "$LBHOME/packages${TARGET_VERSION_ID}.txt" ]; then
-	/usr/bin/curl -L -o $LBHOME/packages${TARGET_VERSION_ID}.txt https://raw.githubusercontent.com/mschlenstedt/Loxberry/refs/heads/master/packages${TARGET_VERSION_ID}.txt
+	/usr/bin/curl -L -o $LBHOME/packages${TARGET_VERSION_ID}.txt https://raw.githubusercontent.com/LoxBerry-Project/Loxberry/refs/heads/master/packages${TARGET_VERSION_ID}.txt
 fi
 
 # Adding User loxberry

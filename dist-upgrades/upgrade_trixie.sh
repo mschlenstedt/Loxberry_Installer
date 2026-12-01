@@ -186,7 +186,7 @@ apt-cache policy php
 
 # Get latest packagesXX.txt - if not in Repo
 if [ ! -e "$LBHOME/packages${TARGET_VERSION_ID}.txt" ]; then
-	/usr/bin/curl -L -o $LBHOME/packages${TARGET_VERSION_ID}.txt https://raw.githubusercontent.com/mschlenstedt/Loxberry/refs/heads/master/packages${TARGET_VERSION_ID}.txt
+	/usr/bin/curl -L -o $LBHOME/packages${TARGET_VERSION_ID}.txt https://raw.githubusercontent.com/LoxBerry-Project/Loxberry/refs/heads/master/packages${TARGET_VERSION_ID}.txt
 fi
 
 # Alle gewuenschten Paketnamen extrahieren (Zeilen die mit "ii " beginnen)
